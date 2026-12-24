@@ -1,0 +1,14 @@
+{
+  "name": "divine-ui-steal-an-egg",
+  "version": "5.30.0",
+  "language": "luau",
+  "entry": "src/init.lua",
+  "bundleOutput": "dist/divine_bundle.lua",
+  "folders": {
+    "core": "src/core",
+    "features": "src/features",
+    "ui": "src/ui"
+  },
+  "defaultTheme": "Nightfall",
+  "defaultToggleKey": "LeftControl"
+}
