@@ -1,4 +1,4 @@
-# DIVINE UI (Steal An Egg v5.30)
+# DIVINE UI 
 
 Bộ project chia folder cho Antigravity / IDE, gồm giao diện dark-mode theo ảnh tham chiếu, module Auto Train (Treadmill) theo người chơi, bộ đọc dữ liệu `Pen`/`StoredEggs`/`Inventory`/`Packages.Net`, và file bundle chạy nhanh trên executor.
 
