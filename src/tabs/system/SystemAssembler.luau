@@ -18,7 +18,8 @@ local function clearStaleChildren(parentPage: Instance)
 end
 
 function SystemAssembler.assemble(parentPage, ctx)
-	assert(type(ctx.loadModule) == "function", "Cần ctx.loadModule để nạp các file lẻ")
+	assert(typeof(parentPage) == "Instance", "Cần parentPage hợp lệ")
+	assert(type(ctx) == "table" and type(ctx.loadModule) == "function", "Cần ctx.loadModule để nạp các file lẻ")
 
 	clearStaleChildren(parentPage)
 
@@ -35,17 +36,27 @@ function SystemAssembler.assemble(parentPage, ctx)
 	local sections = {}
 
 	for _, item in ipairs(SUB_MODULES) do
-		local ok, mod = pcall(ctx.loadModule, item.path)
-		assert(ok and type(mod) == "table" and type(mod.build) == "function", "Lỗi nạp module " .. item.path)
+		local okLoad, mod = pcall(ctx.loadModule, item.path)
+		if not okLoad or type(mod) ~= "table" or type(mod.build) ~= "function" then
+			warn("[SystemAssembler] Lỗi nạp module " .. item.path .. ":", mod)
+			continue
+		end
 
-		local built = mod.build(parentPage, ctx, rows, item.order)
+		local okBuild, built = pcall(mod.build, parentPage, ctx, rows, item.order)
+		if not okBuild then
+			warn("[SystemAssembler] Lỗi build " .. item.key .. ":", built)
+			continue
+		end
+
 		if type(built) == "table" and built.section then
 			built.section.LayoutOrder = item.order
 			sections[item.key] = built.section
 		end
 	end
 
-	rows.applyTheme()
+	if type(rows.applyTheme) == "function" then
+		pcall(rows.applyTheme)
+	end
 
 	return {
 		sections = sections,
